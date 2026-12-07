@@ -79,3 +79,15 @@ export interface HistoryEntry {
   errors: string[]
   status: 'running' | 'completed' | 'partial' | 'undone'
 }
+
+export interface FileFlowAPI {
+  chooseFolder: () => Promise<Workspace | null>
+  scan: () => Promise<Workspace>
+  preview: (options: OperationOptions) => Promise<OperationPlan>
+  execute: (id: string) => Promise<HistoryEntry>
+  duplicates: () => Promise<DuplicateGroup[]>
+  history: () => Promise<HistoryEntry[]>
+  undo: (id: string) => Promise<HistoryEntry>
+  watch: (rule: AutomationRule) => Promise<void>
+  stopWatcher: () => Promise<void>
+}
