@@ -46,7 +46,6 @@ const FileTable = ({ files, selected = [], onSelect }: FileTableProps) => {
                 <th className="p-4">
                   <input
                     type="checkbox"
-                    aria-label="Select visible files"
                     checked={
                       visible.length > 0 && visible.every((file) => selected.includes(file.path))
                     }
@@ -78,7 +77,6 @@ const FileTable = ({ files, selected = [], onSelect }: FileTableProps) => {
                     <td className="p-4">
                       <input
                         type="checkbox"
-                        aria-label={`Select ${file.name}`}
                         checked={selected.includes(file.path)}
                         onChange={() => toggleFile(file.path)}
                       />
