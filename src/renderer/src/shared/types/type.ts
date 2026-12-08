@@ -91,3 +91,9 @@ export interface FileFlowAPI {
   watch: (rule: AutomationRule) => Promise<void>
   stopWatcher: () => Promise<void>
 }
+
+export interface FileTableProps {
+  files: FileItem[]
+  selected?: string[]
+  onSelect?: (path: string[]) => void
+}
