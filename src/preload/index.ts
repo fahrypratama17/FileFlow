@@ -1,4 +1,4 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
 
 // Custom APIs for renderer
@@ -7,6 +7,14 @@ const api = {}
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
 // just add to the DOM global.
+export const fileflow = {
+  preview: (options) => ipcRenderer.invoke('fileflow:preview', options),
+  execute: (planId: string) => ipcRenderer.invoke('fileflow:execute', planId),
+  scan: () => ipcRenderer.invoke('fileflow:scan')
+}
+
+contextBridge.exposeInMainWorld('fileflow', fileflow)
+
 if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI)
