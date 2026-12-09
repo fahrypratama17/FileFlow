@@ -97,3 +97,10 @@ export interface FileTableProps {
   selected?: string[]
   onSelect?: (path: string[]) => void
 }
+
+export interface OperationProps {
+  plan: OperationPlan
+  onCancel: () => void
+  onConfirm: () => void
+  busy: boolean
+}
